@@ -1,8 +1,13 @@
 -- Inline AI completion via any OpenAI-compatible chat endpoint.
 --
 -- The endpoint and key come from OPENAI_BASE_URL / OPENAI_API_KEY (see
--- config/minuet.lua): under `with-nono ai` the proxy exports both, portable
--- sets them in local.nix, and with either missing the plugin never loads.
+-- config/minuet.lua): the shell exports the phantom values globally, portable
+-- sets real ones in local.nix, and with either missing the plugin never loads.
+--
+-- The phantom is swapped for the real key by the nono proxy, which only
+-- happens if the request goes through it. The proxy vars are deliberately not
+-- exported into the whole shell (they would MITM every tool), so minuet's curl
+-- is pointed at the proxy explicitly.
 --
 -- Venice has no FIM endpoint (/v1/completions and /v1/fim/completions both
 -- 404), so this uses the chat provider with minuet's completion-tuned prompt.
@@ -20,6 +25,40 @@ local optional = {
 if minuet.is_venice then
   optional.reasoning = { enabled = false }
   optional.venice_parameters = { include_venice_system_prompt = false }
+  -- Venice supports structured responses. The model puts the code it wants
+  -- inserted into `completion`; anything else it wants to say has no field to
+  -- go in, so "The cursor is inside ..." style prose cannot leak into the
+  -- buffer. Requires stream = false: a JSON object cannot be parsed from
+  -- partial deltas.
+  optional.response_format = {
+    type = "json_schema",
+    json_schema = {
+      name = "completion",
+      strict = true,
+      schema = {
+        type = "object",
+        properties = {
+          kind = {
+            type = "string",
+            enum = { "code", "none" },
+            description = "code when text should be inserted at <cursorPosition>, none when the code there is already complete or no insertion helps.",
+          },
+          completion = {
+            type = "string",
+            description = "Code inserted at <cursorPosition>. Must be empty when kind is none. Never explanations or comments that describe the code.",
+          },
+        },
+        required = { "kind", "completion" },
+        additionalProperties = false,
+      },
+    },
+  }
+end
+
+-- nono's CA bundle only exists on machines that run the credential proxy.
+local curl_extra_args = {}
+if vim.uv.fs_stat("/var/lib/nono/bundle.crt") then
+  curl_extra_args = { "--proxy", "http://127.0.0.1:20174", "--cacert", "/var/lib/nono/bundle.crt" }
 end
 
 return {
@@ -35,6 +74,7 @@ return {
       debounce = 250,
       n_completions = 1,
       context_window = 8000,
+      curl_extra_args = curl_extra_args,
       provider_options = {
         openai_compatible = {
           -- name of the env var, not the key. Phantom under with-nono.
@@ -42,7 +82,7 @@ return {
           end_point = minuet.end_point,
           model = minuet.model,
           name = minuet.is_venice and "Venice" or "OpenAI",
-          stream = true,
+          stream = not minuet.is_venice,
           optional = optional,
         },
       },
@@ -64,5 +104,26 @@ return {
         },
       },
     })
+    -- Venice answers through response_format/json_schema, so the text minuet
+    -- would insert is the raw JSON object. Extract only its `completion`
+    -- field; fall back to the raw text when the body is not the schema
+    -- (other providers, or a model that ignored it).
+    if minuet.is_venice then
+      local base = require("minuet.backends.openai_base")
+      base.openai_get_text_fn_no_stream = function(json)
+        local text = json.choices[1].message.content
+        if type(text) ~= "string" then
+          return text
+        end
+        local ok, decoded = pcall(vim.json.decode, text)
+        if ok and type(decoded) == "table" and type(decoded.completion) == "string" then
+          if decoded.kind == "none" then
+            return ""
+          end
+          return decoded.completion
+        end
+        return text
+      end
+    end
   end,
 }

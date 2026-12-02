@@ -66,6 +66,10 @@ return {
           mason = false,
           cmd = { "vtsls", "--stdio" },
         },
+        markdown_oxide = {
+          mason = false,
+          cmd = { "markdown-oxide" },
+        },
       },
     },
   },

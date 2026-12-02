@@ -112,3 +112,25 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "BufLeave" }, {
     pcall(vim.snippet.stop)
   end,
 })
+
+-- markdown-oxide: the server's `jump` command accepts natural-language dates
+-- ("next monday", "+7", "two days ago", "prev"). lspconfig only exposes
+-- :LspToday/:LspTomorrow/:LspYesterday, so add :Daily for the rest.
+--
+-- Declared here rather than in the plugin spec because lazy keeps only one
+-- `init` per plugin and drops later specs' init for nvim-lspconfig.
+vim.api.nvim_create_user_command("Daily", function(opts)
+  local client = vim.lsp.get_clients({ bufnr = 0, name = "markdown_oxide" })[1]
+  if not client then
+    vim.notify("markdown_oxide is not attached to this buffer", vim.log.levels.WARN)
+    return
+  end
+  local input = opts.args ~= "" and opts.args or "today"
+  client:exec_cmd({ command = "jump", arguments = { input } }, { bufnr = 0 })
+end, {
+  desc = "Open daily note (natural language: next monday, +7, prev)",
+  nargs = "*",
+  complete = function()
+    return { "today", "tomorrow", "yesterday", "prev", "next", "next monday", "+7", "-3" }
+  end,
+})

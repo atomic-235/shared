@@ -85,6 +85,7 @@
     gopls
     yaml-language-server
     marksman
+    markdown-oxide
     rust-analyzer
     rustc
     cargo
