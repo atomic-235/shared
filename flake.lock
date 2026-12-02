@@ -76,12 +76,33 @@
         "type": "github"
       }
     },
+    "nvim-ai-complete-flake": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796215098,
+        "narHash": "sha256-7BDk6Ygiz2kg2KIQm6T+6KvM7tRuBnbyN/Y0ENx1XTw=",
+        "owner": "atomic-235",
+        "repo": "nvim-ai-complete-flake",
+        "rev": "d4a661e88ce4f313add8433f80aeab5a9b9d9750",
+        "type": "github"
+      },
+      "original": {
+        "owner": "atomic-235",
+        "repo": "nvim-ai-complete-flake",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "ai-commit-flake": "ai-commit-flake",
         "gittop-flake": "gittop-flake",
         "lazygit-flake": "lazygit-flake",
         "nixpkgs": "nixpkgs",
+        "nvim-ai-complete-flake": "nvim-ai-complete-flake",
         "swls-flake": "swls-flake",
         "tmux-flake": "tmux-flake",
         "tmux-sessionizer-flake": "tmux-sessionizer-flake",
