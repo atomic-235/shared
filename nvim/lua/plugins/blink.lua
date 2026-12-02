@@ -10,6 +10,14 @@ return {
     -- LazyVim's default list.
     opts.sources.default = { "lsp", "path", "snippets", "buffer" }
 
+    -- blink's sources are a fallback chain, not a union: lsp/path fall back to
+    -- buffer, so whenever rust-analyzer returns anything, words already in the
+    -- buffer are never queried. Drop those fallbacks; buffer is already a
+    -- top-level default source, so both are offered together.
+    opts.sources.providers = opts.sources.providers or {}
+    opts.sources.providers.lsp = { fallbacks = {} }
+    opts.sources.providers.path = { fallbacks = {} }
+
     -- LSP signature help (parameter hints inside call parens). Pure LSP.
     opts.signature = opts.signature or {}
     opts.signature.enabled = true
