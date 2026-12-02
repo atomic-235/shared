@@ -42,6 +42,10 @@
       url = "github:atomic-235/tree-sitter-cypher-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nvim-ai-complete-flake = {
+      url = "github:atomic-235/nvim-ai-complete-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -57,6 +61,7 @@
       tmux-sessionizer-flake,
       tree-sitter-clingo-flake,
       tree-sitter-cypher-flake,
+      nvim-ai-complete-flake,
       ...
     }:
     let
@@ -110,6 +115,7 @@
         tmux-sessionizer-flake.overlays.default
         tree-sitter-clingo-flake.overlays.default
         tree-sitter-cypher-flake.overlays.default
+        nvim-ai-complete-flake.overlays.default
       ];
 
       packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (

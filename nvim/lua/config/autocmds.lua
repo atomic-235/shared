@@ -134,3 +134,16 @@ end, {
     return { "today", "tomorrow", "yesterday", "prev", "next", "next monday", "+7", "-3" }
   end,
 })
+
+-- nvim-ai-complete: the plugin installs no keymaps; bind the same keys the
+-- minuet setup used.
+if pcall(require, "nvim-ai-complete") then
+  require("nvim-ai-complete").setup({
+    keymaps = {
+      trigger = "<S-Tab>",
+      accept = "<A-A>",
+      next = "<A-]>",
+      dismiss = "<A-e>",
+    },
+  })
+end

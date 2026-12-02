@@ -115,6 +115,7 @@
     # Scripts
     ai-commit
     tmux-sessionizer
+    nvim-ai-complete
     (pkgs.writers.writePython3Bin "tmux-stats" {
       flakeIgnore = [ "E203" ];
     } (builtins.readFile ../scripts/tmux-stats.py))
