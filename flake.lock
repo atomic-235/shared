@@ -83,11 +83,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796217869,
-        "narHash": "sha256-tk10eBjIwEcMVIUbx3LPjfbtHe8b/IfRCS3kCkMfcWs=",
+        "lastModified": 1796218397,
+        "narHash": "sha256-G9f3VPR5wtNN8P26I8uNYN2YlwpO+Z3lC82Nsm3pBmE=",
         "owner": "atomic-235",
         "repo": "nvim-ai-complete-flake",
-        "rev": "a0f693e24463326b09e23c0f77596a5281974ab7",
+        "rev": "518032b9bb46f95b3b9fe9a3c2693d5c784a8df8",
         "type": "github"
       },
       "original": {
