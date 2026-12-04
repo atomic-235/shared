@@ -1,8 +1,21 @@
+-- <CR> accepts a pending inline suggestion; returning false lets blink's own
+-- <CR> commands (menu accept, then fallback) run as before.
+local function ai_accept()
+  local ai = require("nvim-ai-complete")
+  if not ai.visible() then
+    return false
+  end
+  -- blink's keymap callbacks run inside an <expr> mapping, where a direct
+  -- buffer edit raises E565, so accept on the next tick.
+  vim.schedule(ai.accept)
+  return true
+end
+
 return {
   "saghen/blink.cmp",
   opts = function(_, opts)
     opts.keymap = opts.keymap or {}
-    opts.keymap["<CR>"] = { "accept", "fallback" }
+    opts.keymap["<CR>"] = { ai_accept, "accept", "fallback" }
     opts.keymap["<Tab>"] = { "snippet_forward", "fallback" }
 
     opts.sources = opts.sources or {}
