@@ -53,6 +53,24 @@ if vim.uv.fs_stat(sqlite_lib) then
   vim.g.sqlite_clib_path = sqlite_lib
 end
 
+-- Nix dev shells (direnv `use flake` -> nix print-dev-env) set $SHELL to
+-- nixpkgs' non-interactive bash: no readline, no programmable completion.
+-- :terminal then dies with "shopt: progcomp: invalid shell option name",
+-- "set: vi: invalid option name", "complete: command not found".
+-- Point 'shell' at an interactive bash when $SHELL can't do progcomp.
+local function has_progcomp(shell)
+  return vim.fn.executable(shell) == 1 and vim.system({ shell, "-c", "shopt -s progcomp" }):wait().code == 0
+end
+
+if vim.env.SHELL and not has_progcomp(vim.env.SHELL) then
+  for _, candidate in ipairs({ "/run/current-system/sw/bin/bash", "/bin/bash" }) do
+    if has_progcomp(candidate) then
+      vim.opt.shell = candidate
+      break
+    end
+  end
+end
+
 -- tree-sitter compiles parsers with `cc` from PATH, but ~/.local/bin/cc is an
 -- rclone crypt helper, not a compiler. Point the build at gcc unless CC is
 -- already set, otherwise every parser install fails on that binary.
