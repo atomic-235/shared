@@ -1,3 +1,7 @@
+-- mini.pairs auto-closes "'", which fights Rust lifetimes ('a). Insert a plain
+-- quote in rust buffers; buffer-local, so other filetypes keep the pair.
+vim.keymap.set("i", "'", "'", { buffer = true })
+
 -- Rust debugging: LLDB's own DAP adapter. Mason is disabled in this config, so
 -- the binary comes from pkgs.lldb (Nix) and is not on PATH until that package
 -- is installed. Registering the adapter anyway makes nvim-dap die with ENOENT,
