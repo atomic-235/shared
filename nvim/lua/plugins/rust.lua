@@ -13,7 +13,17 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        rust_analyzer = {},
+        rust_analyzer = {
+          settings = {
+            ["rust-analyzer"] = {
+              completion = {
+                -- Show the full function/method signature in completion docs
+                -- instead of only the name.
+                fullFunctionSignatures = { enable = true },
+              },
+            },
+          },
+        },
       },
     },
   },
