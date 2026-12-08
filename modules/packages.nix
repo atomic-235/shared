@@ -89,6 +89,7 @@
     rust-analyzer
     rustc
     cargo
+    lldb # ships lldb-dap, the DAP adapter used for rust debugging in nvim
     evcxr
     nimlangserver
     nim
