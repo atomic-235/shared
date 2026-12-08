@@ -22,8 +22,24 @@ dap.adapters.lldb = {
   name = "lldb",
 }
 
+-- A cargo workspace builds into the workspace target dir, not a per-crate one,
+-- so ask cargo where artifacts go instead of assuming <cwd>/target.
+local function target_debug_dir()
+  local cwd = vim.fn.getcwd()
+  local ok, obj = pcall(function()
+    return vim.system({ "cargo", "metadata", "--no-deps", "--format-version", "1" }, { cwd = cwd, text = true }):wait()
+  end)
+  if ok and obj.code == 0 and obj.stdout ~= nil then
+    local decoded_ok, metadata = pcall(vim.json.decode, obj.stdout)
+    if decoded_ok and type(metadata) == "table" and metadata.target_directory then
+      return metadata.target_directory .. "/debug/"
+    end
+  end
+  return cwd .. "/target/debug/"
+end
+
 local function prompt_program()
-  return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
+  return vim.fn.input("Path to executable: ", target_debug_dir(), "file")
 end
 
 dap.configurations.rust = {
