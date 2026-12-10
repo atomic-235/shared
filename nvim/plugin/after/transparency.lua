@@ -15,11 +15,24 @@ local function apply_transparency()
   end
 
   -- Core UI - preserve fg
+  local normal_hl = vim.api.nvim_get_hl(0, { name = "Normal" })
+  local float_hl = vim.api.nvim_get_hl(0, { name = "NormalFloat" })
   clear_bg("Normal")
-  clear_bg("NormalFloat")
+
+  -- Popups stay opaque. A float without a background draws its text over the
+  -- buffer text without clearing it, so the two interleave and the lines
+  -- behind the popup read as garbled.
+  local float_bg = float_hl.bg or normal_hl.bg
+  vim.api.nvim_set_hl(0, "NormalFloat", {
+    bg = float_bg,
+    fg = float_hl.fg,
+    sp = float_hl.sp,
+    bold = float_hl.bold,
+    italic = float_hl.italic,
+  })
 
   -- Set border color to match Hyprland window borders
-  vim.api.nvim_set_hl(0, "FloatBorder", { fg = accent, bg = "none" })
+  vim.api.nvim_set_hl(0, "FloatBorder", { fg = accent, bg = float_bg })
   vim.api.nvim_set_hl(0, "WinSeparator", { fg = accent, bg = "none" })
   clear_bg("Pmenu")
   clear_bg_only("Terminal")
