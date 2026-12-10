@@ -96,8 +96,12 @@ return {
         hover = {
           enabled = true,
         },
+        -- Off: blink.cmp renders signature help itself (see blink.lua), and
+        -- noice's view auto-opens on the same LSP trigger characters. Both
+        -- popups land on the cursor row without knowing about each other, so
+        -- they overlap each other and the completion menu.
         signature = {
-          enabled = true,
+          enabled = false,
         },
         override = {
           ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
