@@ -31,9 +31,11 @@ return {
     opts.sources.providers.lsp = { fallbacks = {} }
     opts.sources.providers.path = { fallbacks = {} }
 
-    -- LSP signature help (parameter hints inside call parens). Pure LSP.
+    -- LSP signature help is rendered by noice (see noice.lua), which opens it
+    -- above the cursor. blink's own window would be a second popup on top of
+    -- the completion menu.
     opts.signature = opts.signature or {}
-    opts.signature.enabled = true
+    opts.signature.enabled = false
 
     -- Inline completion is manual-only, so there is nothing to prefetch on
     -- InsertEnter.
