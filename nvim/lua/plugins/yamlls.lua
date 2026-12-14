@@ -6,6 +6,15 @@
 -- to all previously attached buffers, so open data buffers pick up the new
 -- schema immediately. Debounced, because saving several files at once would
 -- otherwise queue several restarts.
+--
+-- A restart only covers writes made from inside the editor. For changes that
+-- happen on disk elsewhere -- a git checkout, a build step, another process --
+-- the client has to be told, and yaml-language-server never asks to be told: it
+-- installs a `workspace/didChangeWatchedFiles` handler
+-- (languageHandlers.watchedFilesHandler) but never sends the matching
+-- `client/registerCapability`, so neovim starts no watcher for it. Register one
+-- on the server's behalf; the handler resets the schema cache for each changed
+-- URI and re-validates every open document.
 return {
   {
     "neovim/nvim-lspconfig",
@@ -29,6 +38,48 @@ return {
               vim.cmd("silent! lsp restart yamlls")
             end
           end, 300)
+        end,
+      })
+
+      -- Client ids are unique per client instance, so a restart needs a fresh
+      -- registration; drop ids of clients that are already gone to keep the
+      -- table from growing across a long session.
+      local watched = {}
+
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if not client or client.name ~= "yamlls" then
+            return
+          end
+
+          for id in pairs(watched) do
+            if not vim.lsp.get_client_by_id(id) then
+              watched[id] = nil
+            end
+          end
+          if watched[client.id] then
+            return
+          end
+          watched[client.id] = true
+
+          -- Private module; skip rather than error if a future neovim moves it.
+          local watchfiles = vim.lsp._watchfiles
+          if not watchfiles then
+            return
+          end
+
+          watchfiles.register({
+            id = "yaml-schema-watch",
+            method = "workspace/didChangeWatchedFiles",
+            registerOptions = {
+              watchers = {
+                { globPattern = "**/*.json" },
+                { globPattern = "**/*.yaml" },
+                { globPattern = "**/*.yml" },
+              },
+            },
+          }, client.id)
         end,
       })
     end,
