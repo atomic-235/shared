@@ -1,0 +1,56 @@
+[calendars]
+[[personal]]
+path = ~/.local/share/khal/calendars/personal/
+type = calendar
+
+[locale]
+timeformat = %H:%M
+dateformat = %Y-%m-%d
+longdateformat = %Y-%m-%d
+datetimeformat = %Y-%m-%d %H:%M
+longdatetimeformat = %Y-%m-%d %H:%M
+
+[default]
+default_calendar = personal
+highlight_event_days = true
+
+[view]
+theme = dark
+
+# Tokyo Night (matching the opencode / btop / termusic palette)
+[palette]
+header = '', '', '', '#c0caf5', '#1a1b26'
+footer = '', '', '', '#c0caf5', '#1a1b26'
+line header = '', '', 'bold', '#c0caf5', '#292e42'
+alt header = '', '', 'bold', '#c0caf5', ''
+bright = '', '', 'bold,standout', '#7aa2f7', ''
+list = '', '', '', '#c0caf5', '#1a1b26'
+list focused = '', '', 'bold', '#1a1b26', '#7aa2f7'
+edit = '', '', '', '#c0caf5', '#1a1b26'
+edit focus = '', '', 'bold', '#1a1b26', '#7aa2f7'
+button = '', '', '', '#1a1b26', '#7dcfff'
+button focused = '', '', 'bold', '#1a1b26', '#7aa2f7'
+reveal focus = '', '', '', '#1a1b26', '#a9b1d6'
+today focus = '', '', 'bold', '#1a1b26', '#bb9af7'
+today = '', '', '', '#1a1b26', '#9ece6a'
+date header = '', '', '', '#a9b1d6', '#16161e'
+date header focused = '', '', 'bold', '#1a1b26', '#7aa2f7'
+date header selected = '', '', '', '#1a1b26', '#bb9af7'
+dayname = '', '', '', '#a9b1d6', ''
+monthname = '', '', '', '#a9b1d6', ''
+weeknumber_right = '', '', '', '#565f89', ''
+alert = '', '', 'bold', '#1a1b26', '#f7768e'
+mark = '', '', '', '#1a1b26', '#9ece6a'
+frame = '', '', '', '#565f89', '#1a1b26'
+frame focus = '', '', '', '#7aa2f7', '#1a1b26'
+frame focus color = '', '', '', '#7dcfff', '#1a1b26'
+frame focus top = '', '', '', '#bb9af7', '#1a1b26'
+eventcolumn = '', '', '', '', ''
+eventcolumn focus = '', '', '', '', ''
+calendar = '', '', '', '', ''
+calendar focus = '', '', '', '', ''
+editbx = '', '', '', '#c0caf5', '#292e42'
+editcp = '', '', 'standout', '#c0caf5', '#292e42'
+popupbg = '', '', 'bold', '#c0caf5', '#1a1b26'
+popupper = '', '', '', '#1a1b26', '#7dcfff'
+caption = '', '', 'bold', '#c0caf5', ''
