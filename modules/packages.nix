@@ -32,6 +32,7 @@
     toilet
     fastfetch
     lz4
+    khal
 
     # AI coding agent
     opencode
