@@ -91,6 +91,7 @@
         bash = import ./modules/bash.nix;
         yazi = import ./modules/yazi.nix;
         delta = import ./modules/delta.nix;
+        khal = import ./modules/khal.nix;
         packages = import ./modules/packages.nix;
         tmux = import ./modules/tmux.nix;
         termusic = import ./modules/termusic.nix;

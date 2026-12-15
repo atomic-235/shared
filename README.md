@@ -9,7 +9,7 @@ GUI tools and secrets stay in the consumers.
 
 `homeManagerModules.<name>`:
 
-`bash`, `btop`, `delta`, `lazysql`, `lazygit`, `neovim`, `opencode`, `packages`,
+`bash`, `btop`, `delta`, `khal`, `lazysql`, `lazygit`, `neovim`, `opencode`, `packages`,
 `shell-tools` (fzf/zoxide/direnv), `starship`, `termusic`, `tmux`, `yazi`.
 
 `modules/packages.nix` also installs the tree-sitter parsers used by Neovim and
