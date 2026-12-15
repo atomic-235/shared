@@ -17,44 +17,44 @@ highlight_event_days = true
 [view]
 theme = dark
 
-# OpenCode TUI "tokyonight" theme (packages/tui/src/theme/assets/tokyonight.json)
-# background #1a1b26, panel #202230, element #2a2b3c, border #737aa2,
-# borderActive #9099b2, subtle #545c7e, text #c8d3f5, muted #828bb8,
-# primary #82aaff, secondary #c099ff, cyan #86e1fc, green #c3e88d,
-# orange #ff966c, red #ff757f, yellow #ffc777
+# OpenCode v2.5.0 "tokyonight" after migrateV1NewDesigns post-processing:
+# neutral 900 #1a1b26, 800 #1e1f2d, 700 #202230, 600 #2a2b3c, 500 #37394b,
+# 300 #72778e, 200 #828bb8, 100 #c8d3f5; interactive (blue) 600 #323644,
+# 400 #82aaff; purple 600 #373544, 400 #c099ff; green 600 #28393b,
+# 400 #c3e88d; error #ff757f; cyan #86e1fc
 [palette]
 header = '', '', '', '#c8d3f5', '#1a1b26'
-footer = '', '', '', '#c8d3f5', '#1a1b26'
+footer = '', '', '', '#828bb8', '#1a1b26'
 line header = '', '', 'bold', '#c8d3f5', '#202230'
 alt header = '', '', 'bold', '#c8d3f5', ''
-bright = '', '', 'bold,standout', '#86e1fc', ''
+bright = '', '', 'bold,standout', '#82aaff', ''
 list = '', '', '', '#c8d3f5', '#1a1b26'
-list focused = '', '', 'bold', '#1a1b26', '#82aaff'
+list focused = '', '', 'bold', '#c8d3f5', '#323644'
 edit = '', '', '', '#c8d3f5', '#1a1b26'
-edit focus = '', '', 'bold', '#1a1b26', '#82aaff'
-button = '', '', '', '#1a1b26', '#86e1fc'
-button focused = '', '', 'bold', '#1a1b26', '#82aaff'
-reveal focus = '', '', '', '#1a1b26', '#9099b2'
-today focus = '', '', 'bold', '#1a1b26', '#c099ff'
-today = '', '', '', '#1a1b26', '#c3e88d'
+edit focus = '', '', 'bold', '#c8d3f5', '#323644'
+button = '', '', '', '#c8d3f5', '#2a2b3c'
+button focused = '', '', 'bold', '#c8d3f5', '#323644'
+reveal focus = '', '', '', '#c8d3f5', '#37394b'
+today focus = '', '', 'bold', '#c099ff', '#323644'
+today = '', '', '', '#c3e88d', '#28393b'
 date header = '', '', '', '#828bb8', '#202230'
-date header focused = '', '', 'bold', '#1a1b26', '#82aaff'
-date header selected = '', '', '', '#1a1b26', '#c099ff'
+date header focused = '', '', 'bold', '#c8d3f5', '#323644'
+date header selected = '', '', '', '#c099ff', '#323644'
 dayname = '', '', '', '#828bb8', ''
 monthname = '', '', '', '#828bb8', ''
-weeknumber_right = '', '', '', '#545c7e', ''
-alert = '', '', 'bold', '#1a1b26', '#ff757f'
-mark = '', '', '', '#1a1b26', '#c3e88d'
-frame = '', '', '', '#737aa2', '#1a1b26'
-frame focus = '', '', '', '#9099b2', '#1a1b26'
+weeknumber_right = '', '', '', '#72778e', ''
+alert = '', '', 'bold', '#ff757f', '#42323a'
+mark = '', '', '', '#c3e88d', '#28393b'
+frame = '', '', '', '#1e1f2d', '#1a1b26'
+frame focus = '', '', '', '#c099ff', '#1a1b26'
 frame focus color = '', '', '', '#82aaff', '#1a1b26'
 frame focus top = '', '', '', '#c099ff', '#1a1b26'
 eventcolumn = '', '', '', '', ''
 eventcolumn focus = '', '', '', '', ''
 calendar = '', '', '', '', ''
 calendar focus = '', '', '', '', ''
-editbx = '', '', '', '#c8d3f5', '#2a2b3c'
+editbx = '', '', '', '#c8d3f5', '#1e1f2d'
 editcp = '', '', 'standout', '#c8d3f5', '#2a2b3c'
 popupbg = '', '', 'bold', '#c8d3f5', '#202230'
-popupper = '', '', '', '#1a1b26', '#86e1fc'
+popupper = '', '', '', '#c8d3f5', '#2a2b3c'
 caption = '', '', 'bold', '#c8d3f5', ''
