@@ -23,6 +23,18 @@ return {
     -- LazyVim's default list.
     opts.sources.default = { "lsp", "path", "snippets", "buffer" }
 
+    -- Use custom lowercase SQL snippets (nvim/snippets/sql.json); skip
+    -- friendly-snippets' uppercase SQL file.
+    opts.sources.providers = opts.sources.providers or {}
+    opts.sources.providers.snippets = opts.sources.providers.snippets or {}
+    opts.sources.providers.snippets.opts = opts.sources.providers.snippets.opts or {}
+    opts.sources.providers.snippets.opts.filter_snippets = function(ft, file)
+      if ft == "sql" and string.match(file, "friendly.snippets") then
+        return false
+      end
+      return true
+    end
+
     -- blink's sources are a fallback chain, not a union: lsp/path fall back to
     -- buffer, so whenever rust-analyzer returns anything, words already in the
     -- buffer are never queried. Drop those fallbacks; buffer is already a
