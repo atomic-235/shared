@@ -84,6 +84,7 @@
     vscode-langservers-extracted
     lua-language-server
     nixd
+    nil
     gopls
     yaml-language-server
     marksman

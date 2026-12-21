@@ -87,6 +87,24 @@ return {
             config.settings.nixd = nixd_settings(root_dir).nixd
           end,
         },
+        nil_ls = {
+          mason = false,
+          enabled = vim.fn.executable("nil") == 1,
+          cmd = { "nil" },
+          settings = {
+            ["nil"] = { nix = { flake = { autoArchive = false, autoEvalInputs = false } } },
+          },
+          -- nixd owns diagnostics/completion; nil only fills hover gaps (locals/params/types).
+          handlers = { ["textDocument/publishDiagnostics"] = function() end },
+          on_init = function(client)
+            local caps = client.server_capabilities
+            client.server_capabilities = {
+              hoverProvider = caps.hoverProvider,
+              textDocumentSync = caps.textDocumentSync,
+              positionEncoding = caps.positionEncoding,
+            }
+          end,
+        },
       },
     },
   },

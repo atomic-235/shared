@@ -83,10 +83,59 @@ local function patch_markdown_offsets()
   end
 end
 
+local function merged_hover()
+  local bufnr = vim.api.nvim_get_current_buf()
+  local Docs = require("noice.lsp.docs")
+  if Docs.get("hover"):focus() then
+    return
+  end
+  local ft = vim.bo[bufnr].filetype
+  vim.lsp.buf_request_all(bufnr, "textDocument/hover", function(client)
+    return vim.lsp.util.make_position_params(0, client.offset_encoding)
+  end, function(results)
+    local ids = vim.tbl_keys(results)
+    -- Show nixd docs before nil's type hints.
+    table.sort(ids, function(a, b)
+      local an = vim.lsp.get_client_by_id(a).name
+      local bn = vim.lsp.get_client_by_id(b).name
+      if an == "nixd" and bn ~= "nixd" then
+        return true
+      end
+      if bn == "nixd" and an ~= "nixd" then
+        return false
+      end
+      return a < b
+    end)
+    local contents = {}
+    for _, id in ipairs(ids) do
+      local r = results[id].result
+      local c = r and r.contents
+      if c and not (type(c) == "table" and c.value == "") then
+        if #contents > 0 then
+          table.insert(contents, "\n---\n")
+        end
+        table.insert(contents, c)
+      end
+    end
+    local message = Docs.get("hover")
+    if #contents > 0 then
+      require("noice.lsp.format").format(message, contents, { ft = ft })
+    end
+    if #contents == 0 or message:is_empty() then
+      vim.notify("No information available")
+      return
+    end
+    Docs.show(message)
+  end)
+end
+
 return {
   {
     "folke/noice.nvim",
-    init = patch_markdown_offsets,
+    init = function()
+      patch_markdown_offsets()
+      vim.lsp.buf.hover = merged_hover
+    end,
     opts = {
       -- Single borders match Hyprland system style (no rounding)
       presets = {
@@ -94,7 +143,7 @@ return {
       },
       lsp = {
         hover = {
-          enabled = true,
+          enabled = false,
         },
         signature = {
           enabled = true,
@@ -105,7 +154,6 @@ return {
           ["cmp.entry.get_documentation"] = true,
         },
       },
-
     },
   },
 }
