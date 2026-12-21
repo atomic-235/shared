@@ -83,6 +83,19 @@ local function patch_markdown_offsets()
   end
 end
 
+-- nil's inferred types for big flake outputs turn into walls of nested attrsets.
+-- Keep the kind (e.g. "Attrset attribute `outputs`") but drop enormous type lines.
+local function compact_nil_hover(contents)
+  if type(contents) ~= "table" or contents.kind ~= "markdown" or type(contents.value) ~= "string" then
+    return contents
+  end
+  local lines = vim.split(contents.value, "\n", { plain = true })
+  if #lines == 2 and lines[2]:match("^`.-`$") and #lines[2] - 2 > 220 then
+    return { kind = "markdown", value = lines[1] }
+  end
+  return contents
+end
+
 local function merged_hover()
   local bufnr = vim.api.nvim_get_current_buf()
   local Docs = require("noice.lsp.docs")
@@ -110,6 +123,10 @@ local function merged_hover()
     for _, id in ipairs(ids) do
       local r = results[id].result
       local c = r and r.contents
+      local client = vim.lsp.get_client_by_id(id)
+      if c and client and client.name == "nil_ls" then
+        c = compact_nil_hover(c)
+      end
       if c and not (type(c) == "table" and c.value == "") then
         if #contents > 0 then
           table.insert(contents, "\n---\n")
