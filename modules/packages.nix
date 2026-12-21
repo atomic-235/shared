@@ -79,6 +79,7 @@
     podman-compose
 
     # LSP servers and formatters (for neovim)
+    sqls
     basedpyright
     vscode-langservers-extracted
     lua-language-server
