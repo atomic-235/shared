@@ -1,0 +1,502 @@
+{
+    "hfreq": {
+        "prefix": "hfreq",
+        "body": [
+            "from collections import defaultdict",
+            "",
+            "counts = defaultdict(int)",
+            "for x in ${1:nums}:",
+            "    counts[x] += 1"
+        ],
+        "description": "frequency map"
+    },
+    "twoptr": {
+        "prefix": "twoptr",
+        "body": [
+            "left, right = 0, len(${1:nums}) - 1",
+            "while left < right:",
+            "    ${2:# condition}",
+            "    left += 1"
+        ],
+        "description": "two pointers template"
+    },
+    "swin": {
+        "prefix": "swin",
+        "body": [
+            "from collections import defaultdict",
+            "",
+            "left = 0",
+            "counts = defaultdict(int)",
+            "best = ${1:0}",
+            "for right, ch in enumerate(${2:s}):",
+            "    counts[ch] += 1",
+            "    while ${3:invalid}:",
+            "        counts[${2:s}[left]] -= 1",
+            "        if counts[${2:s}[left]] == 0:",
+            "            del counts[${2:s}[left]]",
+            "        left += 1",
+            "    best = max(best, right - left + 1)",
+            "return best"
+        ],
+        "description": "sliding window with counts"
+    },
+    "bsearch": {
+        "prefix": "bsearch",
+        "body": [
+            "lo, hi = 0, len(${1:nums})",
+            "while lo < hi:",
+            "    mid = (lo + hi) // 2",
+            "    if ${1:nums}[mid] < ${2:target}:",
+            "        lo = mid + 1",
+            "    else:",
+            "        hi = mid",
+            "return lo"
+        ],
+        "description": "binary search (lower bound)"
+    },
+    "hmin": {
+        "prefix": "hmin",
+        "body": [
+            "import heapq",
+            "",
+            "heap = []",
+            "for x in ${1:nums}:",
+            "    heapq.heappush(heap, x)",
+            "    if len(heap) > ${2:k}:",
+            "        heapq.heappop(heap)"
+        ],
+        "description": "top-k with size-k heap"
+    },
+    "gbfs": {
+        "prefix": "gbfs",
+        "body": [
+            "from collections import deque",
+            "",
+            "queue = deque([${1:start}])",
+            "visited = {${1:start}}",
+            "while queue:",
+            "    node = queue.popleft()",
+            "    for nei in ${2:graph}[node]:",
+            "        if nei not in visited:",
+            "            visited.add(nei)",
+            "            queue.append(nei)"
+        ],
+        "description": "BFS graph/grid traversal"
+    },
+    "gdfs": {
+        "prefix": "gdfs",
+        "body": [
+            "visited = set()",
+            "",
+            "def dfs(${1:node}):",
+            "    if ${1:node} in visited:",
+            "        return",
+            "    visited.add(${1:node})",
+            "    for nei in ${2:graph}[${1:node}]:",
+            "        dfs(nei)"
+        ],
+        "description": "DFS graph/grid traversal"
+    },
+    "dp1": {
+        "prefix": "dp1",
+        "body": [
+            "dp = [0] * (${1:n} + 1)",
+            "for i in range(1, ${1:n} + 1):",
+            "    dp[i] = min(dp[i - 1] + 1, dp[i])",
+            "return dp[${1:n}]"
+        ],
+        "description": "1D DP scaffold"
+    },
+    "memo": {
+        "prefix": "memo",
+        "body": [
+            "from functools import cache",
+            "",
+            "@cache",
+            "def dp(${1:i}):",
+            "    if ${2:base_case}:",
+            "        return ${3:0}",
+            "    return max(dp(${1:i} - 1), dp(${1:i} - 2))"
+        ],
+        "description": "top-down DP with cache"
+    },
+    "dsu": {
+        "prefix": "dsu",
+        "body": [
+            "parent = list(range(${1:n}))",
+            "",
+            "def find(x):",
+            "    while parent[x] != x:",
+            "        parent[x] = parent[parent[x]]",
+            "        x = parent[x]",
+            "    return x",
+            "",
+            "def union(a, b):",
+            "    ra, rb = find(a), find(b)",
+            "    if ra != rb:",
+            "        parent[rb] = ra"
+        ],
+        "description": "union-find (DSU)"
+    },
+    "mstack": {
+        "prefix": "mstack",
+        "body": [
+            "stack = []",
+            "for i, x in enumerate(${1:nums}):",
+            "    while stack and ${1:nums}[stack[-1]] < x:",
+            "        ${2:result}[stack.pop()] = x",
+            "    stack.append(i)"
+        ],
+        "description": "monotonic stack template"
+    },
+    "dfsnode": {
+        "prefix": "dfsnode",
+        "body": [
+            "def dfs(${1:node}):",
+            "    if not ${1:node}:",
+            "        return",
+            "    dfs(${1:node}.left)",
+            "    dfs(${1:node}.right)"
+        ],
+        "description": "binary tree DFS template"
+    },
+    "bfsrec": {
+        "prefix": "bfsrec",
+        "body": [
+            "def bfs(start, graph):",
+            "    visited = {start}",
+            "    def visit(frontier):",
+            "        if not frontier:",
+            "            return",
+            "        nxt = []",
+            "        for node in frontier:",
+            "            ${1:# process node}",
+            "            for nei in graph[node]:",
+            "                if nei not in visited:",
+            "                    visited.add(nei)",
+            "                    nxt.append(nei)",
+            "        visit(nxt)",
+            "    visit([start])"
+        ],
+        "description": "level-order BFS using recursion"
+    },
+    "dfsrec": {
+        "prefix": "dfsrec",
+        "body": [
+            "def dfs(node, visited):",
+            "    if node in visited:",
+            "        return",
+            "    visited.add(node)",
+            "    ${1:# process node}",
+            "    for nei in ${2:graph}[node]:",
+            "        dfs(nei, visited)"
+        ],
+        "description": "recursive DFS"
+    },
+    "griddfs": {
+        "prefix": "griddfs",
+        "body": [
+            "rows, cols = len(${1:grid}), len(${1:grid}[0])",
+            "visited = set()",
+            "",
+            "def dfs(r, c):",
+            "    if (r, c) in visited or not (0 <= r < rows and 0 <= c < cols):",
+            "        return",
+            "    if ${1:grid}[r][c] != '${2:1}':",
+            "        return",
+            "    visited.add((r, c))",
+            "    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):",
+            "        dfs(r + dr, c + dc)"
+        ],
+        "description": "recursive DFS on a grid (islands)"
+    },
+    "pysail": {
+        "prefix": [
+            "pysail",
+            "spark"
+        ],
+        "body": [
+            "from pysail.spark import SparkConnectServer",
+            "from pyspark.sql import SparkSession, functions as F",
+            "",
+            "server = SparkConnectServer()",
+            "server.start()",
+            "_, port = server.listening_address",
+            "spark = SparkSession.builder.remote(f\"sc://localhost:{port}\").getOrCreate()",
+            "",
+            "df = spark.table(\"${1:orders}\").repartition(\"${2:city}\").persist()",
+            "df.count()",
+            "",
+            "result = (",
+            "    df.filter(F.col(\"${3:status}\") == \"${4:delivered}\")",
+            "    .groupBy(\"${2:city}\")",
+            "    .agg(",
+            "        F.count(\"*\").alias(\"orders\"),",
+            "        F.sum(\"${5:order_value}\").alias(\"revenue\"),",
+            "    )",
+            ")",
+            "result.show()",
+            "",
+            "df.unpersist()",
+            "spark.stop()",
+            "server.stop()"
+        ],
+        "description": "PySail Spark Connect server + DataFrame API"
+    },
+    "prefixsum": {
+        "prefix": "prefixsum",
+        "body": [
+            "count = 0",
+            "prefix = 0",
+            "seen = {0: 1}",
+            "for x in ${1:nums}:",
+            "    prefix += x",
+            "    count += seen.get(prefix - ${2:k}, 0)",
+            "    seen[prefix] = seen.get(prefix, 0) + 1",
+            "return count"
+        ],
+        "description": "prefix sum + hash map (subarray sum = k)"
+    },
+    "mergeint": {
+        "prefix": "mergeint",
+        "body": [
+            "${1:intervals}.sort(key=lambda x: x[0])",
+            "merged = []",
+            "for start, end in ${1:intervals}:",
+            "    if merged and start <= merged[-1][1]:",
+            "        merged[-1][1] = max(merged[-1][1], end)",
+            "    else:",
+            "        merged.append([start, end])",
+            "return merged"
+        ],
+        "description": "merge overlapping intervals"
+    },
+    "backtrack": {
+        "prefix": "backtrack",
+        "body": [
+            "result = []",
+            "def backtrack(start, path):",
+            "    result.append(path[:])",
+            "    for i in range(start, len(${1:nums})):",
+            "        path.append(${1:nums}[i])",
+            "        backtrack(i + 1, path)",
+            "        path.pop()",
+            "backtrack(0, [])",
+            "return result"
+        ],
+        "description": "backtracking template (subsets)"
+    },
+    "dp2": {
+        "prefix": "dp2",
+        "body": [
+            "rows, cols = len(${1:grid}), len(${1:grid}[0])",
+            "dp = [[0] * cols for _ in range(rows)]",
+            "for r in range(rows):",
+            "    for c in range(cols):",
+            "        dp[r][c] = ${1:grid}[r][c] + min(dp[r - 1][c] if r else 0, dp[r][c - 1] if c else 0)",
+            "return dp[-1][-1]"
+        ],
+        "description": "2D DP scaffold (grid path / LCS style)"
+    },
+    "levelord": {
+        "prefix": "levelord",
+        "body": [
+            "from collections import deque",
+            "if not ${1:root}:",
+            "    return []",
+            "result = []",
+            "q = deque([${1:root}])",
+            "while q:",
+            "    level = []",
+            "    for _ in range(len(q)):",
+            "        node = q.popleft()",
+            "        level.append(node.val)",
+            "        if node.left:",
+            "            q.append(node.left)",
+            "        if node.right:",
+            "            q.append(node.right)",
+            "    result.append(level)",
+            "return result"
+        ],
+        "description": "binary tree level-order BFS"
+    },
+    "fastslow": {
+        "prefix": "fastslow",
+        "body": [
+            "slow = fast = ${1:head}",
+            "while fast and fast.next:",
+            "    slow = slow.next",
+            "    fast = fast.next.next"
+        ],
+        "description": "linked list fast/slow pointers"
+    },
+    "revlist": {
+        "prefix": "revlist",
+        "body": [
+            "prev = None",
+            "while ${1:head}:",
+            "    nxt = ${1:head}.next",
+            "    ${1:head}.next = prev",
+            "    prev, ${1:head} = ${1:head}, nxt",
+            "return prev"
+        ],
+        "description": "reverse linked list iteratively"
+    },
+    "toposort": {
+        "prefix": "toposort",
+        "body": [
+            "from collections import deque",
+            "adj = [[] for _ in range(${1:n})]",
+            "indeg = [0] * ${1:n}",
+            "for u, v in ${2:edges}:",
+            "    adj[u].append(v)",
+            "    indeg[v] += 1",
+            "q = deque(i for i in range(${1:n}) if indeg[i] == 0)",
+            "order = []",
+            "while q:",
+            "    u = q.popleft()",
+            "    order.append(u)",
+            "    for v in adj[u]:",
+            "        indeg[v] -= 1",
+            "        if indeg[v] == 0:",
+            "            q.append(v)",
+            "return order if len(order) == ${1:n} else []"
+        ],
+        "description": "Kahn topological sort"
+    },
+    "twosorted": {
+        "prefix": "twosorted",
+        "body": [
+            "left, right = 0, len(${1:nums}) - 1",
+            "while left < right:",
+            "    total = ${1:nums}[left] + ${1:nums}[right]",
+            "    if total == ${2:target}:",
+            "        return [left, right]",
+            "    if total < ${2:target}:",
+            "        left += 1",
+            "    else:",
+            "        right -= 1"
+        ],
+        "description": "two-pointer pair sum on sorted array"
+    },
+    "anagram": {
+        "prefix": "anagram",
+        "body": [
+            "from collections import defaultdict",
+            "groups = defaultdict(list)",
+            "for s in ${1:strs}:",
+            "    groups[''.join(sorted(s))].append(s)",
+            "return list(groups.values())"
+        ],
+        "description": "group anagrams"
+    },
+    "lru": {
+        "prefix": "lru",
+        "body": [
+            "from collections import OrderedDict",
+            "",
+            "class LRUCache:",
+            "    def __init__(self, capacity: int):",
+            "        self.cap = capacity",
+            "        self.cache = OrderedDict()",
+            "",
+            "    def get(self, key: int) -> int:",
+            "        if key not in self.cache:",
+            "            return -1",
+            "        self.cache.move_to_end(key)",
+            "        return self.cache[key]",
+            "",
+            "    def put(self, key: int, value: int) -> None:",
+            "        if key in self.cache:",
+            "            self.cache.move_to_end(key)",
+            "        self.cache[key] = value",
+            "        if len(self.cache) > self.cap:",
+            "            self.cache.popitem(last=False)"
+        ],
+        "description": "LRU cache with OrderedDict"
+    },
+    "dijkstra": {
+        "prefix": "dijkstra",
+        "body": [
+            "import heapq",
+            "dist = {${1:src}: 0}",
+            "heap = [(0, ${1:src})]",
+            "while heap:",
+            "    d, u = heapq.heappop(heap)",
+            "    if d > dist[u]:",
+            "        continue",
+            "    for v, w in ${2:graph}[u]:",
+            "        nd = d + w",
+            "        if nd < dist.get(v, float('inf')):",
+            "            dist[v] = nd",
+            "            heapq.heappush(heap, (nd, v))",
+            "return dist"
+        ],
+        "description": "Dijkstra shortest path with heap"
+    },
+    "trie": {
+        "prefix": "trie",
+        "body": [
+            "class TrieNode:",
+            "    def __init__(self):",
+            "        self.children = {}",
+            "        self.end = False",
+            "",
+            "class Trie:",
+            "    def __init__(self):",
+            "        self.root = TrieNode()",
+            "",
+            "    def insert(self, word: str) -> None:",
+            "        node = self.root",
+            "        for ch in word:",
+            "            node = node.children.setdefault(ch, TrieNode())",
+            "        node.end = True",
+            "",
+            "    def search(self, word: str) -> bool:",
+            "        node = self.root",
+            "        for ch in word:",
+            "            if ch not in node.children:",
+            "                return False",
+            "            node = node.children[ch]",
+            "        return node.end"
+        ],
+        "description": "Trie insert/search"
+    },
+    "sortkey": {
+        "prefix": "sortkey",
+        "body": [
+            "from functools import cmp_to_key",
+            "",
+            "def cmp(a, b):",
+            "    if a[0] != b[0]:",
+            "        return -1 if a[0] < b[0] else 1",
+            "    return -1 if a[1] < b[1] else (1 if a[1] > b[1] else 0)",
+            "",
+            "${1:items}.sort(key=cmp_to_key(cmp))"
+        ],
+        "description": "multi-key custom sort"
+    },
+    "matrix": {
+        "prefix": "matrix",
+        "body": [
+            "rows, cols = len(${1:matrix}), len(${1:matrix}[0])",
+            "top, bottom, left, right = 0, rows - 1, 0, cols - 1",
+            "while top <= bottom and left <= right:",
+            "    for c in range(left, right + 1):",
+            "        ${2:# top row}",
+            "    top += 1",
+            "    for r in range(top, bottom + 1):",
+            "        ${2:# right col}",
+            "    right -= 1",
+            "    if top <= bottom:",
+            "        for c in range(right, left - 1, -1):",
+            "            ${2:# bottom row}",
+            "        bottom -= 1",
+            "    if left <= right:",
+            "        for r in range(bottom, top - 1, -1):",
+            "            ${2:# left col}",
+            "        left += 1"
+        ],
+        "description": "matrix spiral traversal scaffold"
+    }
+}

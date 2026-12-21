@@ -466,5 +466,245 @@
             "group by ${1:group_col};"
         ],
         "description": "conditional aggregation / pivot"
+    },
+    "revmonth": {
+        "prefix": "revmonth",
+        "body": [
+            "select date_trunc('month', ${1:order_date}) as month,",
+            "\tsum(${2:amount}) as revenue",
+            "from ${3:orders}",
+            "group by 1",
+            "order by 1;"
+        ],
+        "description": "monthly revenue"
+    },
+    "mom": {
+        "prefix": "mom",
+        "body": [
+            "with monthly as (",
+            "\tselect date_trunc('month', ${1:order_date}) as month,",
+            "\t\tsum(${2:amount}) as revenue",
+            "\tfrom ${3:orders}",
+            "\tgroup by 1",
+            ")",
+            "select month,",
+            "\trevenue,",
+            "\tlag(revenue) over (order by month) as prev_revenue,",
+            "\tround(100.0 * (revenue - lag(revenue) over (order by month))",
+            "\t\t/ nullif(lag(revenue) over (order by month), 0), 2) as mom_pct",
+            "from monthly",
+            "order by month;"
+        ],
+        "description": "month-over-month revenue growth"
+    },
+    "topcust": {
+        "prefix": "topcust",
+        "body": [
+            "select ${1:customer_id},",
+            "\tsum(${2:amount}) as total_spend",
+            "from ${3:orders}",
+            "group by 1",
+            "order by total_spend desc",
+            "limit ${4:10};"
+        ],
+        "description": "top customers by spend"
+    },
+    "aov": {
+        "prefix": "aov",
+        "body": [
+            "with order_totals as (",
+            "\tselect ${1:order_id}, sum(${2:amount}) as order_total",
+            "\tfrom ${3:order_items}",
+            "\tgroup by 1",
+            ")",
+            "select avg(order_total) as avg_order_value",
+            "from order_totals;"
+        ],
+        "description": "average order value (aggregate before join)"
+    },
+    "repeat": {
+        "prefix": "repeat",
+        "body": [
+            "select ${1:customer_id},",
+            "\tcount(*) as order_count",
+            "from ${2:orders}",
+            "group by 1",
+            "having count(*) > 1;"
+        ],
+        "description": "repeat customers (having > 1)"
+    },
+    "dupes": {
+        "prefix": "dupes",
+        "body": [
+            "select ${1:key_col}, count(*) as n",
+            "from ${2:table}",
+            "group by 1",
+            "having count(*) > 1;"
+        ],
+        "description": "find duplicate keys"
+    },
+    "nofact": {
+        "prefix": "nofact",
+        "body": [
+            "select a.*",
+            "from ${1:customers} a",
+            "left join ${2:orders} b on b.${3:customer_id} = a.${3:customer_id}",
+            "where b.${3:customer_id} is null;"
+        ],
+        "description": "customers with no orders (anti-join)"
+    },
+    "caselabel": {
+        "prefix": "caselabel",
+        "body": [
+            "case",
+            "\twhen ${1:condition} then '${2:label_a}'",
+            "\twhen ${3:condition} then '${4:label_b}'",
+            "\telse '${5:other}'",
+            "end as ${6:label}"
+        ],
+        "description": "case when classification"
+    },
+    "dau": {
+        "prefix": "dau",
+        "body": [
+            "select date_trunc('day', ${1:event_time}) as day,",
+            "\tcount(distinct ${2:user_id}) as active_users",
+            "from ${3:events}",
+            "group by 1",
+            "order by 1;"
+        ],
+        "description": "daily active users"
+    },
+    "funnel": {
+        "prefix": "funnel",
+        "body": [
+            "select ${1:step},",
+            "\tcount(distinct ${2:user_id}) as users",
+            "from ${3:events}",
+            "where ${4:event_name} in (${5:'view', 'signup', 'purchase'})",
+            "group by 1",
+            "order by 1;"
+        ],
+        "description": "conversion funnel counts"
+    },
+    "cohort": {
+        "prefix": "cohort",
+        "body": [
+            "with first_order as (",
+            "\tselect ${1:customer_id}, min(${2:order_date}) as first_date",
+            "\tfrom ${3:orders}",
+            "\tgroup by 1",
+            "),",
+            "activity as (",
+            "\tselect o.${1:customer_id},",
+            "\t\tdate_trunc('month', f.first_date) as cohort_month,",
+            "\t\tdate_trunc('month', o.${2:order_date}) as activity_month",
+            "\tfrom ${3:orders} o",
+            "\tjoin first_order f on f.${1:customer_id} = o.${1:customer_id}",
+            ")",
+            "select cohort_month,",
+            "\tcount(distinct ${1:customer_id}) as customers,",
+            "\tcount(distinct case when activity_month = cohort_month then ${1:customer_id} end) as month_0,",
+            "\tcount(distinct case when activity_month = date_trunc('month', cohort_month + interval '1 month') then ${1:customer_id} end) as month_1",
+            "from activity",
+            "group by 1",
+            "order by 1;"
+        ],
+        "description": "monthly cohort retention"
+    },
+    "nulljoin": {
+        "prefix": "nulljoin",
+        "body": [
+            "select a.*, coalesce(b.${1:value}, 0) as ${1:value}",
+            "from ${2:left_table} a",
+            "left join ${3:right_table} b on b.${4:key} = a.${4:key};"
+        ],
+        "description": "left join with null coalesce"
+    },
+    "gmv": {
+        "prefix": "gmv",
+        "body": [
+            "select date_trunc('month', ${1:placed_at}) as month,",
+            "\t${2:city},",
+            "\tcount(*) as orders,",
+            "\tsum(${3:order_value}) as gmv",
+            "from ${4:orders}",
+            "where ${5:status} = 'delivered'",
+            "group by 1, 2",
+            "order by 1, 2;"
+        ],
+        "description": "GMV and orders by month/city (Talabat)"
+    },
+    "cancelrate": {
+        "prefix": "cancelrate",
+        "body": [
+            "select ${1:city},",
+            "\tcount(*) as total_orders,",
+            "\tcount(*) filter (where ${2:status} = 'cancelled') as cancelled,",
+            "\tround(100.0 * count(*) filter (where ${2:status} = 'cancelled') / count(*), 2) as cancel_rate_pct",
+            "from ${3:orders}",
+            "group by 1;"
+        ],
+        "description": "order cancellation rate by city"
+    },
+    "deliverytime": {
+        "prefix": "deliverytime",
+        "body": [
+            "select ${1:restaurant_id},",
+            "\tcount(*) as orders,",
+            "\tavg(extract(epoch from (${2:delivered_at} - ${3:placed_at})) / 60.0) as avg_minutes",
+            "from ${4:orders}",
+            "where ${5:status} = 'delivered'",
+            "group by 1",
+            "order by avg_minutes desc;"
+        ],
+        "description": "average delivery time per restaurant"
+    },
+    "toprest": {
+        "prefix": "toprest",
+        "body": [
+            "with ranked as (",
+            "\tselect ${1:restaurant_id},",
+            "\t\t${2:city},",
+            "\t\tcount(*) as orders,",
+            "\t\tsum(${3:order_value}) as revenue,",
+            "\t\trow_number() over (partition by ${2:city} order by count(*) desc) as rn",
+            "\tfrom ${4:orders}",
+            "\tgroup by 1, 2",
+            ")",
+            "select *",
+            "from ranked",
+            "where rn <= ${5:5};"
+        ],
+        "description": "top restaurants per city"
+    },
+    "repeatord": {
+        "prefix": "repeatord",
+        "body": [
+            "select ${1:customer_id},",
+            "\tcount(*) as orders,",
+            "\tmin(${2:placed_at}) as first_order,",
+            "\tmax(${2:placed_at}) as last_order",
+            "from ${3:orders}",
+            "group by 1",
+            "having count(*) > 1;"
+        ],
+        "description": "repeat customers with first/last order"
+    },
+    "did": {
+        "prefix": "did",
+        "body": [
+            "with agg as (",
+            "\tselect ${1:group_col} = 'treatment' as treated,",
+            "\t\tcase when ${2:date_col} >= ${3:start_date} then 1 else 0 end as post,",
+            "\t\t${4:metric} as y",
+            "\tfrom ${5:orders}",
+            ")",
+            "select",
+            "\tavg(case when treated and post then y end) - avg(case when treated and not post then y end)",
+            "\t- (avg(case when not treated and post then y end) - avg(case when not treated and not post then y end)) as did_estimate",
+            "from agg;"
+        ],
+        "description": "difference-in-differences estimate"
     }
 }

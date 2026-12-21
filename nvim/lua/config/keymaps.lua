@@ -116,6 +116,11 @@ vim.keymap.set("n", "gX", function()
   end
 end, { desc = "Open file with system application" })
 
+-- Snippets picker (fuzzy search prefix/description/body)
+vim.keymap.set("n", "<leader>sn", function()
+  require("config.snippet_picker").open()
+end, { desc = "Snippets" })
+
 -- Grep with prefilled glob filter in input
 vim.keymap.set("n", "<leader>sg", function()
   Snacks.picker.grep({
