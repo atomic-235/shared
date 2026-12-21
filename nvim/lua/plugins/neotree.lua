@@ -2,7 +2,7 @@ return {
   "nvim-neo-tree/neo-tree.nvim",
   opts = {
     filesystem = {
-      hijack_netrw_behavior = "open_current", -- opens neo-tree when opening a directory
+      hijack_netrw_behavior = "open_default", -- open neo-tree in window.position, not the current (possibly winfixbuf) window
       use_libuv_file_watcher = true,
       filtered_items = {
         visible = false,
