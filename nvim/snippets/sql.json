@@ -301,5 +301,170 @@
         "prefix": "grantuser",
         "body": "grant all privileges on ${1:db}.${2:tb} to '${3:user_name}'@'${4:localhost}';",
         "description": "grant privileges"
+    },
+    "cte": {
+        "prefix": "cte",
+        "body": [
+            "with ${1:cte} as (",
+            "\tselect ${2:*}",
+            "\tfrom ${3:table}",
+            ")",
+            "select *",
+            "from ${1:cte};"
+        ],
+        "description": "common table expression"
+    },
+    "wrow": {
+        "prefix": "wrow",
+        "body": [
+            "row_number() over (",
+            "\tpartition by ${1:partition_col}",
+            "\torder by ${2:order_col} desc",
+            ") as rn"
+        ],
+        "description": "row_number window"
+    },
+    "wrank": {
+        "prefix": "wrank",
+        "body": [
+            "rank() over (",
+            "\tpartition by ${1:partition_col}",
+            "\torder by ${2:order_col} desc",
+            ") as rnk"
+        ],
+        "description": "rank window (ties share rank, gaps)"
+    },
+    "wdense": {
+        "prefix": "wdense",
+        "body": [
+            "dense_rank() over (",
+            "\tpartition by ${1:partition_col}",
+            "\torder by ${2:order_col} desc",
+            ") as drnk"
+        ],
+        "description": "dense_rank window (ties share rank, no gaps)"
+    },
+    "wlag": {
+        "prefix": "wlag",
+        "body": [
+            "lag(${1:value_col}) over (",
+            "\tpartition by ${2:partition_col}",
+            "\torder by ${3:order_col}",
+            ") as prev_${1:value_col}"
+        ],
+        "description": "previous row value"
+    },
+    "wlead": {
+        "prefix": "wlead",
+        "body": [
+            "lead(${1:value_col}) over (",
+            "\tpartition by ${2:partition_col}",
+            "\torder by ${3:order_col}",
+            ") as next_${1:value_col}"
+        ],
+        "description": "next row value"
+    },
+    "wdelta": {
+        "prefix": "wdelta",
+        "body": [
+            "${1:value_col} - lag(${1:value_col}) over (",
+            "\tpartition by ${2:partition_col}",
+            "\torder by ${3:order_col}",
+            ") as delta"
+        ],
+        "description": "period-over-period difference"
+    },
+    "wrun": {
+        "prefix": "wrun",
+        "body": [
+            "sum(${1:amount}) over (",
+            "\tpartition by ${2:partition_col}",
+            "\torder by ${3:order_col}",
+            "\trows between unbounded preceding and current row",
+            ") as running_total"
+        ],
+        "description": "running total"
+    },
+    "wavg": {
+        "prefix": "wavg",
+        "body": [
+            "avg(${1:amount}) over (",
+            "\tpartition by ${2:partition_col}",
+            "\torder by ${3:order_col}",
+            "\trows between ${4:6} preceding and current row",
+            ") as moving_avg"
+        ],
+        "description": "moving average"
+    },
+    "wntile": {
+        "prefix": "wntile",
+        "body": [
+            "ntile(${1:4}) over (",
+            "\torder by ${2:order_col} desc",
+            ") as bucket"
+        ],
+        "description": "quartile / bucket"
+    },
+    "wpct": {
+        "prefix": "wpct",
+        "body": [
+            "round(100.0 * ${1:amount} / sum(${1:amount}) over (), 2) as pct_of_total"
+        ],
+        "description": "percent of total"
+    },
+    "topn": {
+        "prefix": "topn",
+        "body": [
+            "with ranked as (",
+            "\tselect ${1:*},",
+            "\t\trow_number() over (",
+            "\t\t\tpartition by ${2:group_col}",
+            "\t\t\torder by ${3:metric} desc",
+            "\t\t) as rn",
+            "\tfrom ${4:table}",
+            ")",
+            "select *",
+            "from ranked",
+            "where rn <= ${5:2};"
+        ],
+        "description": "top N per group"
+    },
+    "dedup": {
+        "prefix": "dedup",
+        "body": [
+            "with ranked as (",
+            "\tselect ${1:*},",
+            "\t\trow_number() over (",
+            "\t\t\tpartition by ${2:key_col}",
+            "\t\t\torder by ${3:updated_at} desc",
+            "\t\t) as rn",
+            "\tfrom ${4:table}",
+            ")",
+            "select *",
+            "from ranked",
+            "where rn = 1;"
+        ],
+        "description": "latest row per key (dedup)"
+    },
+    "nth": {
+        "prefix": "nth",
+        "body": [
+            "select distinct ${1:salary}",
+            "from ${2:employees}",
+            "order by ${1:salary} desc",
+            "limit 1 offset ${3:1};"
+        ],
+        "description": "nth highest value"
+    },
+    "condagg": {
+        "prefix": "condagg",
+        "body": [
+            "select ${1:group_col},",
+            "\tcount(*) filter (where ${2:condition}) as ${3:count_a},",
+            "\tsum(case when ${4:condition} then ${5:amount} else 0 end) as ${6:total}",
+            "from ${7:table}",
+            "group by ${1:group_col};"
+        ],
+        "description": "conditional aggregation / pivot"
     }
 }
