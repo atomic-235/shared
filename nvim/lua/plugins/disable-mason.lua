@@ -24,28 +24,6 @@ return {
           mason = false,
           cmd = { "ruff", "server" },
         },
-        nixd = {
-          mason = false,
-          cmd = { "nixd" },
-          settings = {
-            nixd = {
-              nixpkgs = {
-                expr = "import <nixpkgs> { }",
-              },
-              formatting = {
-                command = { "nixfmt" },
-              },
-              options = {
-                nixos = {
-                  expr = "(builtins.getFlake (toString ./nix)).nixosConfigurations.default.options",
-                },
-                home_manager = {
-                  expr = "(builtins.getFlake (toString ./nix)).nixosConfigurations.default.options.home-manager.users.type.getSubOptions []",
-                },
-              },
-            },
-          },
-        },
         yamlls = {
           mason = false,
           cmd = { "yaml-language-server", "--stdio" },
