@@ -12,6 +12,7 @@
         plugin = tokyo-night-tmux;
         extraConfig = ''
           set -g @tokyo-night-tmux_theme "night"
+          set -g @tokyo-night-tmux_transparent 0
         '';
       }
     ];
