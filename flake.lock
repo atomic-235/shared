@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792780085,
-        "narHash": "sha256-LMgTFkmvKB7yTnJVtnJ5ccUHETwxfgNWsbpkwag80rE=",
+        "lastModified": 1797862546,
+        "narHash": "sha256-8aQu0nTu/9Gq7m+ZgZL9QgdwxIkwbvt2oDyaiSmspLo=",
         "owner": "atomic-235",
         "repo": "gittop-flake",
-        "rev": "a2574c9c71d127a372d26b7061f55130ffca9bb7",
+        "rev": "f8150af8c986693399b89fd8a6e2f98e046f8bdc",
         "type": "github"
       },
       "original": {
