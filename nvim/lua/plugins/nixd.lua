@@ -81,7 +81,7 @@ return {
           settings = {},
           before_init = function(params, config)
             local root_dir = config.root_dir
-            if not root_dir and params.rootUri then
+            if not root_dir and type(params.rootUri) == "string" then
               root_dir = vim.uri_to_fname(params.rootUri)
             end
             config.settings.nixd = nixd_settings(root_dir).nixd

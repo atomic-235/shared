@@ -139,6 +139,12 @@ pkgs.writeShellApplication {
       --chdir "$workdir"
     )
 
+    # On NixOS /run/current-system is bound below; portable containers keep
+    # their tools in /bin, so expose it read-only too.
+    if [[ -d /bin ]]; then
+      args+=(--ro-bind /bin /bin)
+    fi
+
     if [[ -n $gitdir && $gitdir != "$root"/* ]]; then
       args+=(--bind "$gitdir" "$gitdir")
     fi
