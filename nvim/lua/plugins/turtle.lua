@@ -14,7 +14,8 @@ return {
         extension = {
           ttl = "turtle",
           turtle = "turtle",
-          -- swls also supports these, but we only register .ttl/.turtle
+          jsonld = "jsonld",
+          -- swls also supports TriG/SPARQL, but we only register these
           -- to avoid surprising users with new filetype mappings.
         },
       })
@@ -39,7 +40,7 @@ return {
         swls = {
           mason = false,
           cmd = { "swls" },
-          filetypes = { "turtle" },
+          filetypes = { "turtle", "jsonld" },
           root_markers = { ".git" },
           init_options = {
             -- SPARQL support is experimental per swls docs; leave off.
