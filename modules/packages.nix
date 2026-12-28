@@ -80,7 +80,6 @@
 
     # LSP servers and formatters (for neovim)
     sqls
-    metals
     basedpyright
     vscode-langservers-extracted
     lua-language-server
