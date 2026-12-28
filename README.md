@@ -27,6 +27,7 @@ attribute set:
 | `tmux` | `tmux-flake` |
 | `lazygit` | `lazygit-flake` |
 | `gittop` | `gittop-flake` |
+| `typeql-lsp` | `typeql-lsp-flake` |
 | `tree-sitter-clingo`, `tree-sitter-cypher` | grammar flakes |
 | `with-jail` | `scripts/` |
 

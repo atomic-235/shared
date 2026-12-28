@@ -108,6 +108,7 @@
         "tmux-sessionizer-flake": "tmux-sessionizer-flake",
         "tree-sitter-clingo-flake": "tree-sitter-clingo-flake",
         "tree-sitter-cypher-flake": "tree-sitter-cypher-flake",
+        "typeql-lsp-flake": "typeql-lsp-flake",
         "venice-mcp-flake": "venice-mcp-flake"
       }
     },
@@ -208,6 +209,26 @@
       "original": {
         "owner": "atomic-235",
         "repo": "tree-sitter-cypher-flake",
+        "type": "github"
+      }
+    },
+    "typeql-lsp-flake": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798474180,
+        "narHash": "sha256-5OJes2sg7DzgGRkZQCbstAA74hYolfk/MlzfOg9JOfc=",
+        "owner": "atomic-235",
+        "repo": "typeql-lsp-flake",
+        "rev": "b873aafe98f56dd57d0ac27293425ca3413989e5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "atomic-235",
+        "repo": "typeql-lsp-flake",
         "type": "github"
       }
     },

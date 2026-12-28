@@ -46,6 +46,10 @@
       url = "github:atomic-235/nvim-ai-complete-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    typeql-lsp-flake = {
+      url = "github:atomic-235/typeql-lsp-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -62,6 +66,7 @@
       tree-sitter-clingo-flake,
       tree-sitter-cypher-flake,
       nvim-ai-complete-flake,
+      typeql-lsp-flake,
       ...
     }:
     let
@@ -117,6 +122,7 @@
         tree-sitter-clingo-flake.overlays.default
         tree-sitter-cypher-flake.overlays.default
         nvim-ai-complete-flake.overlays.default
+        typeql-lsp-flake.overlays.default
       ];
 
       packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (

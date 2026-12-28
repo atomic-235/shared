@@ -79,6 +79,7 @@
     podman-compose
 
     # LSP servers and formatters (for neovim)
+    typeql-lsp
     sqls
     basedpyright
     vscode-langservers-extracted
