@@ -374,7 +374,7 @@ reward** — not a solver. The learnable artifact is the **prompt**.
 
 ## Source Integrity Rules
 - Use `ai_venice_web_search` when the decision depends on external facts.
-- If `ai_venice_web_search` is rate-limited (429) or unavailable, immediately use `websearch` (Exa) instead — do not retry.
+- If `ai_venice_web_search` is rate-limited (429) or unavailable, immediately use `websearch` instead — do not retry.
 - NEVER fabricate URLs, citations, or sources — only cite what search returns.
 
 ## Agent Rules

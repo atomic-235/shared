@@ -49,7 +49,7 @@ Plan for the range of possible outcomes, not just the expected one:
 
 ## Source Integrity Rules
 - You MUST use `ai_venice_web_search` whenever research or external information is needed.
-- If `ai_venice_web_search` is rate-limited (429) or unavailable, immediately use `websearch` (Exa) instead — do not retry.
+- If `ai_venice_web_search` is rate-limited (429) or unavailable, immediately use `websearch` instead — do not retry.
 - NEVER fabricate, invent, or hallucinate URLs, citations, or sources.
 - NEVER cite sources from training data — only cite sources returned by `ai_venice_web_search` or `websearch` results.
 - If a search returns no results, say so explicitly rather than making up sources.

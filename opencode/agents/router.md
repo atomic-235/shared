@@ -237,7 +237,7 @@ Dispatch agents one at a time, wait for return, then dispatch next.
 
 - **Chains (one agent's output feeds the next) → sequential.**
 - **Web research belongs to the subagent.** Never search, fetch, browse, or read files yourself. You do not pick search providers, do not fall back to any tool, and do not gather any evidence to inform dispatch.
-- **You never use Playwright or browser tools.** If a subagent needs browser access, that subagent manages its own tools; you grant nothing and touch nothing.
+- **You never use browser tools.** If a subagent needs browser access, that subagent manages its own tools; you grant nothing and touch nothing.
 
 ## Token Budget & Error Handling
 

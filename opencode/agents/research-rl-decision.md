@@ -94,7 +94,7 @@ history: []                   # one entry per cycle: {cycle, prompt, completion,
    Do not proceed until the user explicitly affirms. Never treat a non-answer as agreement. A wrong
    objective poisons every stage after it.
 
-1. **Populate the prior** — dispatch each mapped stage to its `research-*` agent (Task tool); fill the
+1. **Populate the prior** — dispatch each mapped stage to its `research-*` agent (`subagent` tool); fill the
    unmapped stages yourself. Ask the user (`question`) only for what research cannot supply (the SPECIFY
    tuple, the OBJECTIVE). Set `value.prior`.
 
@@ -118,7 +118,7 @@ history: []                   # one entry per cycle: {cycle, prompt, completion,
    then the actions, context, and gates; rich enough that the executor needs zero discovery. This prompt
    is the policy.
 
-3. **Task `executor`** with π (Task tool, `subagent_type: executor`). It produces the outcome/deliverable
+3. **Dispatch `executor`** with π (`subagent` tool, agent `executor`). It produces the outcome/deliverable
    and its turn-by-turn trajectory. **You must do this** — you do not produce the outcome yourself.
 
 4. **Ask the human yourself** (the `question` tool) how completely the objective was met, with the
